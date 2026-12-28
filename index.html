@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready before day one: three stories · Proof of concept</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Proof of concept: three member stories. No refills left, a coverage approval that ends, and a price jump. Each found before the pharmacy counter. Synthetic data, no live systems.">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='4' width='24' height='24' rx='6' fill='%230C1E66'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="mark"></span><span class="brand-name">OptumRx</span><span class="brand-sub">Ready before day one · three stories · synthetic data</span></div>
+  <nav class="tabs" id="tabs" aria-label="Use case"></nav>
+  <div class="entry" id="entry" role="group" aria-label="How Devin hears first"></div>
+  <div class="controls">
+    <button class="ghost" id="ucBtn">3 use cases</button>
+    <button class="ghost faq" id="faqBtn">FAQ</button>
+    <button class="ghost" id="resetBtn">Reset</button>
+    <button class="ghost" id="backBtn" aria-label="Previous step">←</button>
+    <button class="primary" id="nextBtn">Next step →</button>
+  </div>
+</header>
+
+<section class="headline">
+  <div class="hl-main"><div class="kicker" id="kicker"></div><h1 id="headline"></h1></div>
+  <div class="facts" id="facts"></div>
+</section>
+
+<section class="timeline" aria-label="Synthetic time">
+  <div class="tl-now"><span class="label">Synthetic day</span><b class="mono" id="clock"></b><span class="mono" id="stepNo"></span></div>
+  <div class="tl-track" id="track"></div>
+</section>
+
+<section class="agentbar" aria-label="The agent loop">
+  <div class="loop" id="loop"></div>
+  <div class="ops" id="ops"></div>
+</section>
+
+<main class="panes">
+  <section class="pane" id="paneSignals" aria-label="Signals and assumptions">
+    <div class="pane-head"><span class="label">1 · Signals and assumptions</span><span class="mono">data the PBM already holds</span></div>
+    <ol class="signals" id="signals"></ol>
+    <div class="assume" id="assume"></div>
+  </section>
+  <section class="pane agent" id="paneAgent" aria-label="Behind the scenes">
+    <div class="pane-head"><span class="label">2 · Behind the scenes</span><span class="mono" id="testName"></span></div>
+    <div class="decision" id="decision"></div>
+    <div class="meds" id="meds"></div>
+    <div class="authority" id="authority"></div>
+    <div class="runlog"><div class="label">Run log</div><ol id="runlog"></ol></div>
+  </section>
+  <section class="phone-pane" id="panePhone" aria-label="What Devin sees">
+    <div class="pane-head"><span class="label" id="phoneLabel">3 · What Devin sees</span><span class="mono" id="appName"></span></div>
+    <div id="hops" hidden></div>
+    <div class="phone" id="device" data-app="home">
+      <i class="hw mute"></i><i class="hw vol-up"></i><i class="hw vol-down"></i><i class="hw power"></i>
+      <div class="glass">
+        <div class="ios-status" id="statusBar" aria-label="Status bar">
+          <span class="st-time">9:41</span><span class="island" id="island" aria-hidden="true"></span>
+          <span class="st-icons" aria-hidden="true">
+            <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg viewBox="0 0 16 12" width="15" height="11"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0z"/><path d="M3.6 7a6.3 6.3 0 0 1 8.8 0l-1.3 1.3a4.5 4.5 0 0 0-6.2 0z"/><path d="M1.2 4.6a9.7 9.7 0 0 1 13.6 0L13.5 6a7.8 7.8 0 0 0-11 0z"/></svg>
+            <span class="batt"><i></i></span>
+          </span>
+        </div>
+        <div class="notif" id="notif" hidden></div>
+        <div class="screen" id="phone"></div>
+        <nav class="ios-tabs" id="tabbar" aria-label="App tabs">
+          <span data-tab="home"><b>⌂</b>Home</span><span data-tab="meds"><b>✚</b>Medicines</span><span data-tab="orders"><b>▢</b>Orders</span><span data-tab="msgs"><b>✉</b>Messages</span>
+        </nav>
+        <span class="home-ind" id="homeIndicator" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="story" id="story" aria-label="What is happening now" aria-live="polite"></section>
+<p class="poc-banner" role="note"><b>Proof of concept, not a product.</b> A mock to show an idea. It does not run in any OptumRx system, sends no text and places no call. The member, medicines, days, prices and thresholds are synthetic. <span id="dayNote"></span> No clinical advice is given or implied.</p>
+
+<div class="modal-back" id="faqModal" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
+  <div class="modal-head"><h2 id="faqTitle">FAQ: the questions behind this design</h2><button class="ghost dark" data-close>Close</button></div>
+  <div class="faq-legend" id="faqLegend"></div>
+  <div id="faqBody" class="faq-body"></div></div></div>
+<div class="modal-back" id="ucModal" hidden><div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ucTitle">
+  <div class="modal-head"><h2 id="ucTitle">The three use cases</h2><button class="ghost dark" data-close>Close</button></div>
+  <div id="ucBody"></div></div></div>
+
+<script type="module" src="js/ui/app.js"></script>
+</body>
+</html>
